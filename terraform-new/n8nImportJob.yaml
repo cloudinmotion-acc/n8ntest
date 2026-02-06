@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: n8n-import
+  namespace: n8n
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: n8n-import
+          image: n8nio/n8n:latest
+          env:
+            - name: DB_TYPE
+              value: postgresdb
+            - name: DB_POSTGRESDB_HOST
+              value: postgres
+            - name: OLLAMA_HOST
+              value: ollama:11434
+          envFrom:
+            - secretRef:
+                name: n8n-secrets
+          command:
+            - /bin/sh
+            - -c
+            - |
+              if [ -z "$(n8n list:workflow --onlyId)" ]; then
+                n8n import:credentials --separate --input=/demo-data/credentials &&
+                n8n import:workflow --separate --input=/demo-data/workflows
+              else
+                echo "Workflows exist, skipping import"
+              fi

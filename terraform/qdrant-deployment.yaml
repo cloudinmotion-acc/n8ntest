@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert -f docker-compose.yml -o ./terraform
+    kompose.version: 1.38.0 (a8f5d1cbd)
+  labels:
+    io.kompose.service: qdrant
+  name: qdrant
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: qdrant
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: kompose convert -f docker-compose.yml -o ./terraform
+        kompose.version: 1.38.0 (a8f5d1cbd)
+      labels:
+        io.kompose.service: qdrant
+    spec:
+      containers:
+        - image: qdrant/qdrant
+          name: qdrant
+          ports:
+            - containerPort: 6333
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /qdrant/storage
+              name: qdrant-storage
+      hostname: qdrant
+      restartPolicy: Always
+      volumes:
+        - name: qdrant-storage
+          persistentVolumeClaim:
+            claimName: qdrant-storage
