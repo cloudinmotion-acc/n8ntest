@@ -4,10 +4,13 @@ metadata:
   name: postgres-storage
   namespace: n8n
 spec:
-  accessModes: ["ReadWriteOnce"]
+  accessModes:
+    - ReadWriteOnce
+  volumeMode: Filesystem
+  storageClassName: gp3
   resources:
     requests:
-      storage: 10Gi
+      storage: 10Gi 
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -15,7 +18,10 @@ metadata:
   name: n8n-storage
   namespace: n8n
 spec:
-  accessModes: ["ReadWriteOnce"]
+  accessModes:
+    - ReadWriteOnce
+  volumeMode: Filesystem
+  storageClassName: gp3
   resources:
     requests:
       storage: 5Gi
@@ -26,7 +32,10 @@ metadata:
   name: ollama-storage
   namespace: n8n
 spec:
-  accessModes: ["ReadWriteOnce"]
+  accessModes:
+    - ReadWriteOnce
+  volumeMode: Filesystem
+  storageClassName: gp3
   resources:
     requests:
       storage: 20Gi
@@ -37,7 +46,10 @@ metadata:
   name: qdrant-storage
   namespace: n8n
 spec:
-  accessModes: ["ReadWriteOnce"]
+  accessModes:
+    - ReadWriteOnce
+  volumeMode: Filesystem
+  storageClassName: gp3
   resources:
     requests:
       storage: 10Gi
